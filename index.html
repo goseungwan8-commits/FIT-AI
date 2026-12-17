@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FIT AI - 랫풀다운 자세 분석</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+    <!-- Teachable Machine 이미지 인식 -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 상단 -->
+    <header>
+        <h1>FIT AI</h1>
+        <p>AI FITNESS TRAINER</p>
+    </header>
+
+    <main>
+
+        <!-- 프로젝트 소개 -->
+        <section class="intro">
+            <h2>AI 헬스 자세 분석</h2>
+            <p>
+                인공지능으로 랫풀다운 운동 자세를 확인하고
+                올바른 운동 방법을 알아보세요.
+            </p>
+        </section>
+
+
+        <!-- 운동 기구 -->
+        <section>
+            <h3>운동 기구 선택</h3>
+
+            <div class="machine-card">
+                <h2>랫풀다운</h2>
+                <p>
+                    등 근육을 강화하는 대표적인 운동입니다.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 실시간 카메라 분석 -->
+        <section>
+
+            <h3>실시간 카메라 분석</h3>
+
+            <p>
+                카메라를 실행하면 랫풀다운 운동 자세를
+                실시간으로 분석합니다.
+            </p>
+
+            <!-- 카메라 전용 화면 -->
+            <div class="camera-box" id="cameraBox">
+                <p>카메라 분석 시작 버튼을 눌러주세요.</p>
+            </div>
+
+            <div class="button-group">
+
+                <button id="startButton">
+                    카메라 분석 시작
+                </button>
+
+                <button id="stopButton" disabled>
+                    카메라 분석 종료
+                </button>
+
+            </div>
+
+            <p id="status">
+                카메라 분석 대기 중입니다.
+            </p>
+
+        </section>
+
+
+        <!-- 사진 분석 -->
+        <section>
+
+            <h3>운동 자세 사진 분석</h3>
+
+            <p>
+                컴퓨터에 저장된 랫풀다운 운동 자세 사진을 선택하세요.
+            </p>
+
+            <!-- 사진 선택 -->
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+            >
+
+            <!-- 업로드 사진 전용 화면 -->
+            <div class="image-preview-box" id="imagePreviewBox">
+                <p>선택한 사진이 여기에 표시됩니다.</p>
+            </div>
+
+            <div class="button-group">
+
+                <button id="analyzeImageButton" disabled>
+                    사진 분석하기
+                </button>
+
+            </div>
+
+            <p id="imageStatus">
+                사진 분석 대기 중입니다.
+            </p>
+
+        </section>
+
+
+        <!-- AI 분석 결과 -->
+        <section>
+
+            <h3>AI 분석 결과</h3>
+
+            <div class="result-box">
+
+                <p>인식된 자세</p>
+
+                <h2 id="poseResult">
+                    분석 대기 중
+                </h2>
+
+                <p>인식 신뢰도</p>
+
+                <h2 id="accuracy">
+                    0%
+                </h2>
+
+                <!-- 신뢰도 막대 -->
+                <div class="progress">
+                    <div id="progressBar"></div>
+                </div>
+
+                <p id="resultSource">
+                    아직 분석된 결과가 없습니다.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 자세 교정 안내 -->
+        <section>
+
+            <h3>자세 교정 안내</h3>
+
+            <div class="guide-box">
+
+                <h4 id="guideTitle">
+                    자세 분석 대기 중
+                </h4>
+
+                <p id="guideText">
+                    AI 분석을 시작하면 자세 교정 방법이 표시됩니다.
+                </p>
+
+                <ul id="correctionList">
+
+                    <li>
+                        아직 분석 결과가 없습니다.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- 운동 자세 참고 -->
+        <section>
+
+            <h3>운동 자세 참고</h3>
+
+            <div class="exercise-list">
+
+                <div class="exercise-card">
+
+                    <h4>올바른 자세</h4>
+
+                    <p>
+                        가슴을 자연스럽게 펴고
+                        상체를 안정적으로 유지하세요.
+                    </p>
+
+                </div>
+
+                <div class="exercise-card">
+
+                    <h4>잘못된 자세</h4>
+
+                    <p>
+                        상체를 과도하게 젖히거나
+                        몸의 반동을 사용하지 마세요.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 하단 -->
+    <footer>
+        <p>
+            FIT AI | Teachable Machine 인공지능 프로젝트
+        </p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
